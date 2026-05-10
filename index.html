@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Habitus · Inteligência Financeira na Prática</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .header-user-menu {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .header-user-name {
+    font-size: 12px;
+    color: rgba(255,255,255,.7);
+    max-width: 150px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .btn-logout {
+    background: rgba(255,255,255,.15);
+    border: 1px solid rgba(255,255,255,.2);
+    color: rgba(255,255,255,.85);
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .2s;
+    letter-spacing: .5px;
+  }
+
+  .btn-logout:hover {
+    background: rgba(255,255,255,.25);
+    border-color: rgba(255,255,255,.4);
+    color: white;
+  }
+
+  .btn-logout:active {
+    transform: scale(.95);
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════ HEADER ══════ -->
+<header>
+  <div class="logo">
+    <svg width="38" height="38" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M30 18 L30 55 L45 55 L45 33 L55 33 L55 18 Z" fill="rgba(255,255,255,.9)"/>
+      <path d="M30 55 L30 78 L72 78 L72 55 L55 55 L55 67 L45 67 L45 55 Z" fill="rgba(255,255,255,.65)"/>
+      <path d="M55 18 L55 55 L72 55 L72 33 Z" fill="rgba(255,255,255,.8)"/>
+      <circle cx="64" cy="26" r="4" fill="rgba(255,255,255,.6)"/>
+    </svg>
+    <div class="logo-text">
+      <span class="brand">Habitus</span>
+      <span class="tagline">Inteligência Financeira na Prática</span>
+    </div>
+  </div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="switchPage('dashboard')">📊 <span class="tab-txt">Dashboard</span></button>
+    <button class="nav-tab" onclick="switchPage('calculadora')">📈 <span class="tab-txt">Simulador</span></button>
+  </div>
+  <div style="display: flex; align-items: center; gap: 16px;">
+    <div class="header-date" id="headerDate"></div>
+    <div class="header-user-menu">
+      <span class="header-user-name" id="headerUserName">—</span>
+      <button class="btn-logout" onclick="handleLogout()">Sair</button>
+    </div>
+  </div>
+</header>
+
+<!-- ══════ PAGE: DASHBOARD ══════ -->
+<div class="page active" id="page-dashboard">
+
+  <!-- 1 MÊS -->
+  <div class="section" style="animation:fadeUp .5s ease both">
+    <div class="sec-head"><div class="sec-num">1</div><div class="sec-title">Escolha o Mês</div></div>
+    <div class="sec-desc">Selecione o mês que deseja visualizar. Cada mês salva seus dados separadamente.</div>
+    <div class="month-bar" id="monthBar"></div>
+  </div>
+
+  <!-- 2 RECEITA -->
+  <div class="section" style="animation:fadeUp .5s .05s ease both">
+    <div class="sec-head"><div class="sec-num">2</div><div class="sec-title">Receita Líquida</div></div>
+    <div class="sec-desc">Informe quanto você recebe neste mês, já descontados impostos.</div>
+    <div class="card income-card">
+      <div>
+        <span class="income-label">Receita Líquida do Mês</span>
+        <div class="income-row">
+          <span class="income-prefix">R$</span>
+          <input class="income-input" id="ii" value="3.000" oninput="oIC(this)">
+        </div>
+      </div>
+      <div class="income-stats">
+        <div class="stat-item"><span class="stat-val" id="sG" style="color:var(--wine)">R$ 0</span><span class="stat-lbl">Total Gasto</span></div>
+        <div class="stat-item"><span class="stat-val" id="sS" style="color:var(--green)">R$ 3.000</span><span class="stat-lbl">Saldo Livre</span></div>
+        <div class="stat-item"><span class="stat-val" id="sP" style="color:var(--text)">0%</span><span class="stat-lbl">Comprometido</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3 CATEGORIAS -->
+  <div class="section" style="animation:fadeUp .5s .1s ease both">
+    <div class="sec-head"><div class="sec-num">3</div><div class="sec-title">Categorias de Gastos</div></div>
+    <div class="sec-desc">Clique em qualquer categoria para lançar seus gastos.</div>
+    <div class="cat-grid" id="cg"></div>
+  </div>
+
+  <!-- 4 LANÇAMENTOS -->
+  <div class="exp-panel" id="ep">
+    <div class="section">
+      <div class="sec-head"><div class="sec-num">4</div><div class="sec-title">Lançar Gastos</div></div>
+      <div class="sec-desc">Preencha cada linha com descrição, valor e detalhes.</div>
+      <div class="card exp-card" id="ec">
+        <div class="exp-hdr"><div class="exp-title" id="et">—</div><button class="btn-icon" onclick="cE()">✕</button></div>
+        <div class="exp-info" id="ei"></div>
+        <div style="overflow-x:auto">
+          <table class="exp-tbl">
+            <thead><tr><th>Descrição</th><th>Valor (R$)</th><th>Tipo</th><th>Data</th><th>Parcelado?</th><th>Parcelas</th><th></th></tr></thead>
+            <tbody id="eb"></tbody>
+          </table>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
+          <button class="btn-add-row" onclick="aR()">＋ Adicionar Lançamento</button>
+          <div class="exp-total-row"><span class="exp-total-lbl">Total:</span><span class="exp-total-val" id="ev">R$ 0</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5 RESUMO VISUAL -->
+  <div class="section" style="animation:fadeUp .5s .15s ease both">
+    <div class="sec-head"><div class="sec-num">5</div><div class="sec-title">Resumo Visual</div></div>
+    <div class="sec-desc">Distribuição do seu orçamento. A marca escura indica a meta ideal.</div>
+    <div class="vis-grid">
+      <div class="card"><div class="chart-title">Distribuição do Orçamento</div><div class="donut-wrap" id="dn"></div></div>
+      <div class="card">
+        <div class="chart-title">Saúde Financeira</div>
+        <div class="health-box">
+          <div class="h-num" id="hs">100</div>
+          <div class="h-word" id="hw">Excelente</div>
+          <div class="h-track"><div class="h-fill" id="hb" style="width:100%;background:var(--green)"></div></div>
+          <div class="h-detail" id="hd"></div>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px"><div class="chart-title">Comparativo: Real vs. Meta Ideal</div><div id="bc" style="padding:8px 0 0"></div></div>
+  </div>
+
+  <!-- 6 HISTÓRICO -->
+  <div class="section" style="animation:fadeUp .5s .2s ease both">
+    <div class="sec-head"><div class="sec-num">6</div><div class="sec-title">Histórico Mês a Mês</div></div>
+    <div class="sec-desc">Acompanhe a evolução dos seus gastos ao longo do ano.</div>
+    <div class="card" id="histCard">
+      <div class="chart-title">Visão Anual — <span id="histYear"></span></div>
+      <div style="overflow-x:auto" id="histWrap"></div>
+    </div>
+  </div>
+
+  <!-- 7 GUIA -->
+  <div class="section" style="animation:fadeUp .5s .25s ease both">
+    <div class="sec-head"><div class="sec-num">7</div><div class="sec-title">Entenda Cada Categoria</div></div>
+    <div class="sec-desc">Faixas recomendadas e o significado de cada categoria do orçamento.</div>
+    <div class="g-card card"><div class="g-head"><span class="g-step">1</span>Receita Líquida</div><div class="g-text">É o valor que você recebe no mês já descontados impostos e deduções. Todo o seu orçamento é calculado como porcentagem desse valor.</div></div>
+    <div class="g-card card"><div class="g-head"><span class="g-step">2</span>Gastos Fixos — 30% a 50%</div><div class="g-text">Despesas que se repetem todo mês com valor previsível: aluguel, prestações, mensalidades, planos de saúde e seguros. Ideal: não ultrapassar 35%.</div></div>
+    <div class="g-card card"><div class="g-head"><span class="g-step">3</span>Gastos Variáveis — 15% a 25%</div><div class="g-text">Despesas que mudam de valor a cada mês: supermercado, alimentação fora de casa, lazer, transporte e compras no cartão. Ideal: 20%.</div></div>
+    <div class="g-card card"><div class="g-head"><span class="g-step">4</span>Conforto — até 10%</div><div class="g-text">Gastos que você pode ou não fazer: Uber, iFood, streamings, compras em marketplaces. Os primeiros candidatos a corte quando o orçamento apertar. Ideal: 5%.</div></div>
+    <div class="g-card card"><div class="g-head"><span class="g-step">5</span>Metas — 10% a 15%</div><div class="g-text">Dinheiro guardado em caixinhas com liquidez diária para conquistas: viagem, trocar de carro, comprar uma casa. Ideal: 15%.</div></div>
+    <div class="g-card card"><div class="g-head"><span class="g-step">6</span>Conhecimento — até 10%</div><div class="g-text">Investimento em você mesmo: cursos, imersões, mentorias e livros. Cada real aplicado em conhecimento multiplica seu retorno no longo prazo. Ideal: 5%.</div></div>
+    <div class="g-card card"><div class="g-head"><span class="g-step">7</span>Investimento — 15% a 25%</div><div class="g-text">A caixinha da liberdade financeira. Reserva de emergência, reserva de oportunidade e carteira de investimentos. Dinheiro que trabalha por você. Ideal: 20%.</div></div>
+    <div class="g-card card"><div class="g-head"><span class="g-step">✓</span>O Consolidado</div><div class="g-text">O painel reúne automaticamente os totais de cada categoria e mostra o percentual comprometido em relação à receita, a faixa recomendada e a meta ideal. A soma das metas fecha em 100% — cada real tem um destino definido.</div></div>
+  </div>
+
+</div><!-- /page-dashboard -->
+
+<!-- ══════ PAGE: CALCULADORA ══════ -->
+<div class="page" id="page-calculadora">
+
+  <div class="page-title">
+    <h1>Simulador de Juros Compostos</h1>
+    <p>Calcule o crescimento do seu patrimônio com aportes regulares</p>
+  </div>
+
+  <!-- FORM -->
+  <div class="card" style="margin-bottom:18px;animation:fadeUp .5s ease both">
+    <div class="card-header">
+      <div class="card-header-icon">⚙</div>
+      <h2>Parâmetros da Simulação</h2>
+    </div>
+    <div class="form-grid">
+      <div class="field">
+        <label class="lbl">Valor inicial</label>
+        <div class="input-wrap">
+          <span class="input-prefix">R$</span>
+          <input type="text" id="cValorInicial" value="10.000,00" oninput="maskMoney(this)"/>
+        </div>
+      </div>
+      <div class="field">
+        <label class="lbl">Aporte mensal</label>
+        <div class="input-wrap">
+          <span class="input-prefix">R$</span>
+          <input type="text" id="cValorMensal" value="1.000,00" oninput="maskMoney(this)"/>
+        </div>
+      </div>
+      <div class="field">
+        <label class="lbl">Taxa de juros</label>
+        <div class="input-wrap">
+          <span class="input-prefix">%</span>
+          <input type="text" id="cTaxa" value="14" oninput="maskDecimal(this)"/>
+          <select id="cPeriodoTaxa">
+            <option value="anual">ao ano</option>
+            <option value="mensal">ao mês</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label class="lbl">Período</label>
+        <div class="input-wrap">
+          <input type="number" id="cPeriodo" value="12" min="1" max="600" style="text-align:right"/>
+          <select id="cUnidadePeriodo" style="border-left:1.5px solid var(--border);flex-shrink:0">
+            <option value="anos">ano(s)</option>
+            <option value="meses">mês/meses</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="toggle-row" onclick="calcToggleRetiradas()">
+      <div class="toggle-label"><span>💸</span><span>Simular retiradas mensais</span></div>
+      <div class="toggle" id="cToggle"></div>
+    </div>
+    <div id="calc-retiradas-field">
+      <div class="field" style="margin-bottom:18px">
+        <label class="lbl">Valor da retirada mensal</label>
+        <div class="input-wrap">
+          <span class="input-prefix">R$</span>
+          <input type="text" id="cValorRetirada" value="0,00" oninput="maskMoney(this)"/>
+        </div>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button class="btn btn-wine" onclick="calcCalcular()">Calcular</button>
+      <button class="btn btn-ghost" onclick="calcLimpar()">Limpar</button>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div id="calcResults" style="display:none">
+
+    <!-- KPIs -->
+    <div class="kpi-grid" style="animation:fadeUp .5s ease both">
+      <div class="kpi highlight">
+        <div class="kpi-lbl">Valor total final</div>
+        <div class="kpi-val" id="kpiTotal">—</div>
+        <div class="kpi-sub" id="kpiTotalSub">—</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-lbl">Total investido</div>
+        <div class="kpi-val" id="kpiInvestido">—</div>
+        <div class="kpi-sub" id="kpiInvestidoSub">capital aportado</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-lbl">Total em juros</div>
+        <div class="kpi-val" id="kpiJuros">—</div>
+        <div class="kpi-sub" id="kpiJurosSub">—</div>
+      </div>
+    </div>
+
+    <!-- GRÁFICO -->
+    <div class="card" style="margin-bottom:18px;overflow:hidden;animation:fadeUp .5s .1s ease both">
+      <div class="chart-header">
+        <h3>Evolução Patrimonial</h3>
+        <div class="chart-legend">
+          <div class="legend-item"><div class="legend-dot" style="background:var(--wine)"></div><span>Total acumulado</span></div>
+          <div class="legend-item"><div class="legend-dot" style="background:var(--border-strong)"></div><span>Capital investido</span></div>
+        </div>
+      </div>
+      <div class="chart-body"><canvas id="chartCanvas"></canvas></div>
+    </div>
+
+    <!-- TABELA -->
+    <div class="card" style="overflow:hidden;animation:fadeUp .5s .2s ease both">
+      <div class="chart-header" style="padding:18px 24px 14px">
+        <h3>Tabela de Evolução</h3>
+        <span style="font-size:11px;color:var(--text-3)" id="calcTableSubtitle">—</span>
+      </div>
+      <div class="calc-table-wrap">
+        <table class="calc-tbl">
+          <thead><tr id="calcTableHead"></tr></thead>
+          <tbody id="calcTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div><!-- /page-calculadora -->
+
+<footer>
+  <div class="footer-brand">HABITUS</div>
+  <div class="footer-sub">Inteligência Financeira na Prática &nbsp;·&nbsp; Os resultados são estimativas e não constituem consultoria financeira.</div>
+</footer>
+
+<script src="supabase-config.js"></script>
+<script src="auth.js"></script>
+<script src="data-manager.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

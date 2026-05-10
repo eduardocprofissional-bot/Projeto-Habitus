@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Habitus · Login</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .login-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--wine-deep) 0%, var(--wine) 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .login-bg-gradient {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 50% at 20% 20%, rgba(255,255,255,.1) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .login-card {
+    background: var(--cream);
+    border-radius: 20px;
+    padding: 48px;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.3);
+    position: relative;
+    z-index: 10;
+    animation: slideUp .5s ease both;
+  }
+
+  .login-header {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .login-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+  }
+
+  .login-logo svg {
+    width: 56px;
+    height: 56px;
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .login-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 500;
+    color: var(--wine-deep);
+    margin-bottom: 8px;
+  }
+
+  .login-subtitle {
+    font-size: 13px;
+    color: var(--text-3);
+    letter-spacing: 1.5px;
+    font-style: italic;
+  }
+
+  .login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .login-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .login-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--text-3);
+  }
+
+  .login-input {
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 13px 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    transition: border-color .2s, box-shadow .2s;
+  }
+
+  .login-input:focus {
+    outline: none;
+    border-color: var(--wine);
+    box-shadow: 0 0 0 3px rgba(139,26,26,.08);
+  }
+
+  .login-input::placeholder {
+    color: var(--text-3);
+  }
+
+  .login-button {
+    background: linear-gradient(135deg, var(--wine), var(--wine-light));
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: .5px;
+    cursor: pointer;
+    transition: all .2s;
+    margin-top: 8px;
+    box-shadow: 0 4px 16px rgba(139,26,26,.3);
+  }
+
+  .login-button:hover:not(:disabled) {
+    box-shadow: 0 6px 24px rgba(139,26,26,.4);
+    transform: translateY(-1px);
+  }
+
+  .login-button:active:not(:disabled) {
+    transform: scale(.97);
+  }
+
+  .login-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .login-error {
+    background: var(--red-bg);
+    border: 1px solid var(--red-alert);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 13px;
+    color: var(--red-alert);
+    display: none;
+    animation: slideDown .3s ease both;
+  }
+
+  .login-error.show {
+    display: block;
+  }
+
+  .login-info {
+    background: var(--wine-mist);
+    border-left: 3px solid var(--wine);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 12px;
+    color: var(--wine-deep);
+    margin-bottom: 20px;
+    line-height: 1.6;
+  }
+
+  .login-info strong {
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .login-loading {
+    display: none;
+    text-align: center;
+    color: var(--text-3);
+    font-size: 13px;
+  }
+
+  .spinner {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border: 2px solid var(--border);
+    border-top-color: var(--wine);
+    border-radius: 50%;
+    animation: spin .6s linear infinite;
+    margin-right: 8px;
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slideDown {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .login-card {
+      margin: 16px;
+      padding: 32px 24px;
+    }
+
+    .login-title {
+      font-size: 28px;
+    }
+
+    .login-info {
+      font-size: 11px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="login-container">
+  <div class="login-bg-gradient"></div>
+
+  <div class="login-card">
+    <div class="login-header">
+      <div class="login-logo">
+        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M30 18 L30 55 L45 55 L45 33 L55 33 L55 18 Z" fill="#8B1A1A"/>
+          <path d="M30 55 L30 78 L72 78 L72 55 L55 55 L55 67 L45 67 L45 55 Z" fill="rgba(139,26,26,.7)"/>
+          <path d="M55 18 L55 55 L72 55 L72 33 Z" fill="rgba(139,26,26,.85)"/>
+          <circle cx="64" cy="26" r="4" fill="rgba(139,26,26,.6)"/>
+        </svg>
+      </div>
+      <h1 class="login-title">Habitus</h1>
+      <p class="login-subtitle">Inteligência Financeira na Prática</p>
+    </div>
+
+    <div class="login-info">
+      <strong>🔐 Acesso Demo</strong>
+      Usuário: <code>admin</code><br>
+      Senha: <code>123</code>
+    </div>
+
+    <form class="login-form" onsubmit="handleLogin(event)">
+      <div class="login-field">
+        <label class="login-label" for="username">Usuário</label>
+        <input
+          class="login-input"
+          id="username"
+          type="text"
+          placeholder="Digite seu usuário"
+          autocomplete="username"
+          required
+        />
+      </div>
+
+      <div class="login-field">
+        <label class="login-label" for="password">Senha</label>
+        <input
+          class="login-input"
+          id="password"
+          type="password"
+          placeholder="Digite sua senha"
+          autocomplete="current-password"
+          required
+        />
+      </div>
+
+      <div class="login-error" id="loginError"></div>
+
+      <button class="login-button" id="loginButton" type="submit">
+        <span id="loginButtonText">Entrar</span>
+        <div class="login-loading" id="loginLoading">
+          <div class="spinner"></div>Autenticando...
+        </div>
+      </button>
+    </form>
+  </div>
+</div>
+
+<script src="supabase-config.js"></script>
+<script src="auth.js"></script>
+<script>
+  // Check if already logged in
+  if (authManager.isLoggedIn()) {
+    window.location.href = 'index.html';
+  }
+
+  async function handleLogin(event) {
+    event.preventDefault();
+
+    const username = document.getElementById('username').value.trim();
+    const password = document.getElementById('password').value;
+    const loginButton = document.getElementById('loginButton');
+    const loginError = document.getElementById('loginError');
+    const loginButtonText = document.getElementById('loginButtonText');
+    const loginLoading = document.getElementById('loginLoading');
+
+    // Reset error
+    loginError.classList.remove('show');
+    loginError.textContent = '';
+
+    // Disable button
+    loginButton.disabled = true;
+    loginButtonText.style.display = 'none';
+    loginLoading.style.display = 'block';
+
+    try {
+      const result = await authManager.login(username, password);
+
+      if (result.success) {
+        console.log('✓ Login successful');
+        // Redirect to dashboard after short delay
+        setTimeout(() => {
+          window.location.href = 'index.html';
+        }, 500);
+      } else {
+        // Show error
+        loginError.textContent = result.error || 'Erro ao fazer login';
+        loginError.classList.add('show');
+        
+        // Re-enable button
+        loginButton.disabled = false;
+        loginButtonText.style.display = 'block';
+        loginLoading.style.display = 'none';
+
+        // Focus password field for retry
+        document.getElementById('password').focus();
+      }
+    } catch (error) {
+      console.error('Login error:', error);
+      loginError.textContent = 'Erro ao fazer login. Tente novamente.';
+      loginError.classList.add('show');
+      
+      // Re-enable button
+      loginButton.disabled = false;
+      loginButtonText.style.display = 'block';
+      loginLoading.style.display = 'none';
+    }
+  }
+
+  // Allow Enter key to submit form
+  document.getElementById('password').addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') {
+      document.querySelector('.login-form').dispatchEvent(new Event('submit'));
+    }
+  });
+</script>
+
+</body>
+</html>
