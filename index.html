@@ -64,7 +64,6 @@
   </div>
   <div class="nav-tabs">
     <button class="nav-tab active" onclick="switchPage('dashboard')">📊 <span class="tab-txt">Dashboard</span></button>
-    <button class="nav-tab" onclick="switchPage('calculadora')">📈 <span class="tab-txt">Simulador</span></button>
   </div>
   <div style="display: flex; align-items: center; gap: 16px;">
     <div class="header-date" id="headerDate"></div>
@@ -178,127 +177,6 @@
   </div>
 
 </div><!-- /page-dashboard -->
-
-<!-- ══════ PAGE: CALCULADORA ══════ -->
-<div class="page" id="page-calculadora">
-
-  <div class="page-title">
-    <h1>Simulador de Juros Compostos</h1>
-    <p>Calcule o crescimento do seu patrimônio com aportes regulares</p>
-  </div>
-
-  <!-- FORM -->
-  <div class="card" style="margin-bottom:18px;animation:fadeUp .5s ease both">
-    <div class="card-header">
-      <div class="card-header-icon">⚙</div>
-      <h2>Parâmetros da Simulação</h2>
-    </div>
-    <div class="form-grid">
-      <div class="field">
-        <label class="lbl">Valor inicial</label>
-        <div class="input-wrap">
-          <span class="input-prefix">R$</span>
-          <input type="text" id="cValorInicial" value="10.000,00" oninput="maskMoney(this)"/>
-        </div>
-      </div>
-      <div class="field">
-        <label class="lbl">Aporte mensal</label>
-        <div class="input-wrap">
-          <span class="input-prefix">R$</span>
-          <input type="text" id="cValorMensal" value="1.000,00" oninput="maskMoney(this)"/>
-        </div>
-      </div>
-      <div class="field">
-        <label class="lbl">Taxa de juros</label>
-        <div class="input-wrap">
-          <span class="input-prefix">%</span>
-          <input type="text" id="cTaxa" value="14" oninput="maskDecimal(this)"/>
-          <select id="cPeriodoTaxa">
-            <option value="anual">ao ano</option>
-            <option value="mensal">ao mês</option>
-          </select>
-        </div>
-      </div>
-      <div class="field">
-        <label class="lbl">Período</label>
-        <div class="input-wrap">
-          <input type="number" id="cPeriodo" value="12" min="1" max="600" style="text-align:right"/>
-          <select id="cUnidadePeriodo" style="border-left:1.5px solid var(--border);flex-shrink:0">
-            <option value="anos">ano(s)</option>
-            <option value="meses">mês/meses</option>
-          </select>
-        </div>
-      </div>
-    </div>
-    <div class="toggle-row" onclick="calcToggleRetiradas()">
-      <div class="toggle-label"><span>💸</span><span>Simular retiradas mensais</span></div>
-      <div class="toggle" id="cToggle"></div>
-    </div>
-    <div id="calc-retiradas-field">
-      <div class="field" style="margin-bottom:18px">
-        <label class="lbl">Valor da retirada mensal</label>
-        <div class="input-wrap">
-          <span class="input-prefix">R$</span>
-          <input type="text" id="cValorRetirada" value="0,00" oninput="maskMoney(this)"/>
-        </div>
-      </div>
-    </div>
-    <div class="form-actions">
-      <button class="btn btn-wine" onclick="calcCalcular()">Calcular</button>
-      <button class="btn btn-ghost" onclick="calcLimpar()">Limpar</button>
-    </div>
-  </div>
-
-  <!-- RESULTS -->
-  <div id="calcResults" style="display:none">
-
-    <!-- KPIs -->
-    <div class="kpi-grid" style="animation:fadeUp .5s ease both">
-      <div class="kpi highlight">
-        <div class="kpi-lbl">Valor total final</div>
-        <div class="kpi-val" id="kpiTotal">—</div>
-        <div class="kpi-sub" id="kpiTotalSub">—</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-lbl">Total investido</div>
-        <div class="kpi-val" id="kpiInvestido">—</div>
-        <div class="kpi-sub" id="kpiInvestidoSub">capital aportado</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-lbl">Total em juros</div>
-        <div class="kpi-val" id="kpiJuros">—</div>
-        <div class="kpi-sub" id="kpiJurosSub">—</div>
-      </div>
-    </div>
-
-    <!-- GRÁFICO -->
-    <div class="card" style="margin-bottom:18px;overflow:hidden;animation:fadeUp .5s .1s ease both">
-      <div class="chart-header">
-        <h3>Evolução Patrimonial</h3>
-        <div class="chart-legend">
-          <div class="legend-item"><div class="legend-dot" style="background:var(--wine)"></div><span>Total acumulado</span></div>
-          <div class="legend-item"><div class="legend-dot" style="background:var(--border-strong)"></div><span>Capital investido</span></div>
-        </div>
-      </div>
-      <div class="chart-body"><canvas id="chartCanvas"></canvas></div>
-    </div>
-
-    <!-- TABELA -->
-    <div class="card" style="overflow:hidden;animation:fadeUp .5s .2s ease both">
-      <div class="chart-header" style="padding:18px 24px 14px">
-        <h3>Tabela de Evolução</h3>
-        <span style="font-size:11px;color:var(--text-3)" id="calcTableSubtitle">—</span>
-      </div>
-      <div class="calc-table-wrap">
-        <table class="calc-tbl">
-          <thead><tr id="calcTableHead"></tr></thead>
-          <tbody id="calcTableBody"></tbody>
-        </table>
-      </div>
-    </div>
-
-  </div>
-</div><!-- /page-calculadora -->
 
 <footer>
   <div class="footer-brand">HABITUS</div>
