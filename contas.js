@@ -14,7 +14,7 @@ const custos = (() => {
   function _defaultData() {
     const sec = (name, color, items) => ({
       id: _uid(), name, color,
-      items: items.map(n => ({ id: _uid(), name: n, values: Array(12).fill(0) }))
+      items: items.map(n => ({ id: _uid(), name: n, values: Array(12).fill(0), paid: Array(12).fill(false) }))
     });
     return { sections: [
       sec('Custos Fixos', '#7B2828', [
@@ -54,6 +54,8 @@ const custos = (() => {
       (s.items || []).forEach(item => {
         if (!Array.isArray(item.values) || item.values.length !== 12)
           item.values = Array(12).fill(0);
+        if (!Array.isArray(item.paid) || item.paid.length !== 12)
+          item.paid = Array(12).fill(false);
       })
     );
   }
@@ -123,15 +125,19 @@ const custos = (() => {
       // Linhas de item
       (sec.items || []).forEach(item => {
         const rowTotal = item.values.reduce((a, b) => a + (b || 0), 0);
-        const valCells = item.values.map((v, mi) =>
-          `<td class="cell-val">
+        const valCells = item.values.map((v, mi) => {
+          const paid = (item.paid && item.paid[mi]) || false;
+          return `<td class="cell-val ${paid ? 'cell-paid' : ''}" id="cv-${item.id}-${mi}">
+            <input type="checkbox" class="paid-check" ${paid ? 'checked' : ''}
+              title="Marcar como pago"
+              onchange="custos.togglePaid('${sec.id}','${item.id}',${mi})">
             <input type="number" min="0" step="0.01"
               value="${v || ''}" placeholder="—"
               oninput="custos._onInput('${sec.id}','${item.id}',${mi},this.value)"
               onchange="custos._onInput('${sec.id}','${item.id}',${mi},this.value)"
               onfocus="this.select()">
-          </td>`
-        ).join('');
+          </td>`;
+        }).join('');
 
         html += `<tr class="row-item" id="row-${item.id}">
           <td class="cell-name">
@@ -223,6 +229,18 @@ const custos = (() => {
     if (gtEl) gtEl.textContent = grandTotal > 0 ? _R(grandTotal) : '—';
   }
 
+  function togglePaid(secId, itemId, monthIdx) {
+    const sec = _data.sections.find(s => s.id === secId);
+    if (!sec) return;
+    const item = sec.items.find(i => i.id === itemId);
+    if (!item) return;
+    if (!Array.isArray(item.paid) || item.paid.length !== 12) item.paid = Array(12).fill(false);
+    item.paid[monthIdx] = !item.paid[monthIdx];
+    _save();
+    const cell = document.getElementById('cv-' + itemId + '-' + monthIdx);
+    if (cell) cell.classList.toggle('cell-paid', item.paid[monthIdx]);
+  }
+
   // ── CRUD ──────────────────────────────────────────────
 
   function renameSection(secId, name) {
@@ -276,7 +294,7 @@ const custos = (() => {
     return 'R$ ' + v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
 
-  return { init, setYear, addItem, deleteItem, addSection, deleteSection, renameSection, renameItem, _onInput };
+  return { init, setYear, addItem, deleteItem, addSection, deleteSection, renameSection, renameItem, togglePaid, _onInput };
 })();
 
 document.addEventListener('DOMContentLoaded', () => { custos.init(); });
