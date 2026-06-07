@@ -128,14 +128,16 @@ const custos = (() => {
         const valCells = item.values.map((v, mi) => {
           const paid = (item.paid && item.paid[mi]) || false;
           return `<td class="cell-val ${paid ? 'cell-paid' : ''}" id="cv-${item.id}-${mi}">
-            <input type="checkbox" class="paid-check" ${paid ? 'checked' : ''}
-              title="Marcar como pago"
-              onchange="custos.togglePaid('${sec.id}','${item.id}',${mi})">
-            <input type="number" min="0" step="0.01"
-              value="${v || ''}" placeholder="—"
-              oninput="custos._onInput('${sec.id}','${item.id}',${mi},this.value)"
-              onchange="custos._onInput('${sec.id}','${item.id}',${mi},this.value)"
-              onfocus="this.select()">
+            <div class="cell-val-wrap">
+              <input type="checkbox" class="paid-check" ${paid ? 'checked' : ''}
+                title="Marcar como pago"
+                onchange="custos.togglePaid('${sec.id}','${item.id}',${mi})">
+              <input type="number" min="0" step="0.01"
+                value="${v || ''}" placeholder="—"
+                oninput="custos._onInput('${sec.id}','${item.id}',${mi},this.value)"
+                onchange="custos._onInput('${sec.id}','${item.id}',${mi},this.value)"
+                onfocus="this.select()">
+            </div>
           </td>`;
         }).join('');
 

@@ -337,13 +337,14 @@ footer{text-align:center;padding:28px;border-top:1px solid var(--border);margin-
 .cell-name{padding-left:12px!important}
 .cell-name span{font-size:13px;color:var(--text);cursor:text;display:block;padding:5px 6px;outline:none;border-radius:4px;min-width:140px}
 .cell-name span:focus{background:var(--wine-pale)}
-.cell-val{padding:3px 2px;text-align:right;position:relative;transition:background .2s}
+.cell-val{padding:3px 4px;text-align:right;transition:background .2s}
 .cell-val.cell-paid{background:var(--green-bg)}
 .cell-val.cell-paid input{color:var(--green)}
-.paid-check{position:absolute;left:3px;top:50%;transform:translateY(-50%);width:12px;height:12px;cursor:pointer;accent-color:var(--green);opacity:.35;transition:opacity .2s}
+.cell-val-wrap{display:flex;align-items:center;justify-content:flex-end;gap:3px}
+.paid-check{flex-shrink:0;width:12px;height:12px;cursor:pointer;accent-color:var(--green);opacity:.35;transition:opacity .2s}
 .paid-check:hover{opacity:1}
 .cell-val.cell-paid .paid-check{opacity:1}
-.cell-val input{border:none;background:transparent;text-align:right;font-size:12px;width:68px;font-family:'DM Sans',sans-serif;outline:none;padding:5px 4px 5px 14px;color:var(--text);border-radius:4px}
+.cell-val input{border:none;background:transparent;text-align:right;font-size:12px;width:100%;min-width:0;flex:1;font-family:'DM Sans',sans-serif;outline:none;padding:5px 4px;color:var(--text);border-radius:4px}
 .cell-val input:focus{background:var(--wine-pale)}
 .cell-val input::-webkit-outer-spin-button,.cell-val input::-webkit-inner-spin-button{-webkit-appearance:none}
 .cell-val input[type=number]{-moz-appearance:textfield}
