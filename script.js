@@ -451,10 +451,12 @@ function rf() {
     const planEl = document.getElementById('cp-plan-' + c.k);
     if (planEl) {
       const planned = (typeof entradas !== 'undefined') ? (entradas.getData(curMonth)[c.k] || 0) : 0;
-      if (planned > 0) {
-        const diff = s - planned;
+      let baseAmt = planned, baseLabel = 'Plano';
+      if (!baseAmt && c.id > 0 && inc > 0) { baseAmt = inc * c.id; baseLabel = 'Meta'; }
+      if (baseAmt > 0) {
+        const diff = s - baseAmt;
         const ok = diff <= 0;
-        planEl.innerHTML = `<span class="plan-base">Plano ${R(planned)}</span><span class="plan-diff ${ok ? 'plan-ok' : 'plan-over'}">${ok ? '▼' : '▲'} ${R(Math.abs(diff))}</span>`;
+        planEl.innerHTML = `<span class="plan-base">${baseLabel} ${R(baseAmt)}</span><span class="plan-diff ${ok ? 'plan-ok' : 'plan-over'}">${ok ? '▼' : '▲'} ${R(Math.abs(diff))}</span>`;
         planEl.style.display = '';
       } else {
         planEl.style.display = 'none';
