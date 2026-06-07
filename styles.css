@@ -317,10 +317,10 @@ footer{text-align:center;padding:28px;border-top:1px solid var(--border);margin-
 .hist-kpi-card{border-top-color:var(--c)}
 
 /* ── CUSTOS TABLE ── */
-.custos-tbl{width:100%;border-collapse:collapse;min-width:1480px;font-size:13px}
+.custos-tbl{width:100%;border-collapse:collapse;min-width:1340px;font-size:13px}
 .custos-tbl th{text-align:right;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--text-3);padding:10px 6px;border-bottom:2px solid var(--border);white-space:nowrap;background:var(--white);position:sticky;top:64px;z-index:50}
 .custos-tbl th.col-custo{text-align:left;width:170px;padding-left:12px}
-.custos-tbl th.col-mes{min-width:96px}
+.custos-tbl th.col-mes{min-width:84px}
 .custos-tbl th.col-total-hd{color:var(--wine-deep);min-width:110px}
 .row-col-header td{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:rgba(255,255,255,.7);padding:5px 6px;text-align:right;border-bottom:1px solid rgba(255,255,255,.15)}
 .row-col-header td:first-child{text-align:left;padding-left:12px}
@@ -341,11 +341,11 @@ footer{text-align:center;padding:28px;border-top:1px solid var(--border);margin-
 .cell-val{padding:3px 4px;text-align:right;transition:background .2s}
 .cell-val.cell-paid{background:var(--green-bg)}
 .cell-val.cell-paid input{color:var(--green)}
-.cell-val-wrap{display:flex;align-items:center;justify-content:flex-end;gap:3px}
+.cell-val-wrap{display:flex;align-items:center;justify-content:flex-end;gap:1px}
 .paid-check{flex-shrink:0;width:12px;height:12px;cursor:pointer;accent-color:var(--green);opacity:.35;transition:opacity .2s}
 .paid-check:hover{opacity:1}
 .cell-val.cell-paid .paid-check{opacity:1}
-.cell-val input{border:none;background:transparent;text-align:right;font-size:12px;width:100%;min-width:58px;flex:1;font-family:'DM Sans',sans-serif;outline:none;padding:5px 4px;color:var(--text);border-radius:4px}
+.cell-val input{border:none;background:transparent;text-align:right;font-size:12px;width:100%;min-width:50px;flex:1;font-family:'DM Sans',sans-serif;outline:none;padding:5px 2px;color:var(--text);border-radius:4px}
 .cell-val input:focus{background:var(--wine-pale)}
 .cell-val input::-webkit-outer-spin-button,.cell-val input::-webkit-inner-spin-button{-webkit-appearance:none}
 .cell-val input[type=number]{-moz-appearance:textfield}
