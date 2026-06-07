@@ -3,73 +3,136 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Habitus · Login</title>
+<title>Dashboard Financeiro · Eduardo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
 <style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:       #0A1628;
+    --navy-mid:   #1A2B4A;
+    --navy-light: #243857;
+    --gold:       #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-pale:  #FBF5E6;
+    --white:      #FFFFFF;
+    --off-white:  #F8F9FC;
+    --border:     #DDE3EE;
+    --text:       #0A1628;
+    --text-2:     #3A4A6A;
+    --text-3:     #7A8AAA;
+    --red:        #C62828;
+    --red-bg:     #FFEBEE;
+  }
+
+  body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-size: 14px;
+    background: var(--navy);
+  }
+
+  /* ── CONTAINER ── */
   .login-container {
     min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(135deg, var(--wine-deep) 0%, var(--wine) 100%);
+    background: radial-gradient(ellipse 120% 80% at 50% 0%, #1A2B4A 0%, #0A1628 55%, #060F1E 100%);
     position: relative;
     overflow: hidden;
+    padding: 20px;
   }
 
-  .login-bg-gradient {
+  /* Detalhe dourado sutil no fundo */
+  .login-container::before {
+    content: '';
     position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse 80% 50% at 20% 20%, rgba(255,255,255,.1) 0%, transparent 60%);
+    top: -200px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(201,168,76,.08) 0%, transparent 65%);
     pointer-events: none;
   }
+  .login-container::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(201,168,76,.4), transparent);
+  }
 
+  /* ── CARD ── */
   .login-card {
-    background: var(--cream);
+    background: var(--white);
     border-radius: 20px;
     padding: 48px;
     width: 100%;
-    max-width: 420px;
-    box-shadow: 0 20px 60px rgba(0,0,0,.3);
+    max-width: 440px;
+    box-shadow: 0 32px 80px rgba(0,0,0,.4), 0 0 0 1px rgba(201,168,76,.15);
     position: relative;
     z-index: 10;
     animation: slideUp .5s ease both;
   }
 
+  /* Linha dourada no topo do card */
+  .login-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 48px;
+    right: 48px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    border-radius: 0 0 2px 2px;
+  }
+
+  /* ── HEADER ── */
   .login-header {
     text-align: center;
-    margin-bottom: 40px;
-  }
-
-  .login-logo {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 24px;
-  }
-
-  .login-logo svg {
-    width: 56px;
-    height: 56px;
-    animation: float 3s ease-in-out infinite;
+    margin-bottom: 36px;
   }
 
   .login-title {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 32px;
+    font-size: 28px;
     font-weight: 500;
-    color: var(--wine-deep);
-    margin-bottom: 8px;
+    color: var(--navy);
+    margin-bottom: 10px;
+    line-height: 1.2;
+    letter-spacing: .5px;
+  }
+
+  .login-title-gold {
+    color: var(--gold);
+    display: block;
+    font-size: 32px;
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+
+  .login-divider {
+    width: 40px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 12px auto;
   }
 
   .login-subtitle {
-    font-size: 13px;
+    font-size: 12px;
     color: var(--text-3);
-    letter-spacing: 1.5px;
+    letter-spacing: .6px;
     font-style: italic;
+    line-height: 1.6;
+    max-width: 280px;
+    margin: 0 auto;
   }
 
+  /* ── FORM ── */
   .login-form {
     display: flex;
     flex-direction: column;
@@ -79,12 +142,12 @@
   .login-field {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 7px;
   }
 
   .login-label {
     display: block;
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 700;
     letter-spacing: 1.4px;
     text-transform: uppercase;
@@ -92,7 +155,7 @@
   }
 
   .login-input {
-    background: var(--white);
+    background: var(--off-white);
     border: 1.5px solid var(--border);
     border-radius: 10px;
     padding: 13px 16px;
@@ -101,20 +164,21 @@
     font-weight: 500;
     color: var(--text);
     transition: border-color .2s, box-shadow .2s;
+    width: 100%;
   }
 
   .login-input:focus {
     outline: none;
-    border-color: var(--wine);
-    box-shadow: 0 0 0 3px rgba(139,26,26,.08);
+    border-color: var(--navy-mid);
+    background: var(--white);
+    box-shadow: 0 0 0 3px rgba(10,22,40,.08);
   }
 
-  .login-input::placeholder {
-    color: var(--text-3);
-  }
+  .login-input::placeholder { color: var(--text-3); }
 
+  /* ── BOTÃO ── */
   .login-button {
-    background: linear-gradient(135deg, var(--wine), var(--wine-light));
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
     color: white;
     border: none;
     border-radius: 10px;
@@ -125,59 +189,70 @@
     letter-spacing: .5px;
     cursor: pointer;
     transition: all .2s;
-    margin-top: 8px;
-    box-shadow: 0 4px 16px rgba(139,26,26,.3);
+    margin-top: 6px;
+    box-shadow: 0 4px 16px rgba(10,22,40,.3);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Reflexo dourado no botão */
+  .login-button::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(201,168,76,.15), transparent);
+    transition: left .4s ease;
   }
 
   .login-button:hover:not(:disabled) {
-    box-shadow: 0 6px 24px rgba(139,26,26,.4);
+    box-shadow: 0 6px 24px rgba(10,22,40,.45);
     transform: translateY(-1px);
   }
 
-  .login-button:active:not(:disabled) {
-    transform: scale(.97);
-  }
+  .login-button:hover:not(:disabled)::after { left: 150%; }
+  .login-button:active:not(:disabled) { transform: scale(.97); }
+  .login-button:disabled { opacity: .6; cursor: not-allowed; }
 
-  .login-button:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-  }
-
-  .login-error {
-    background: var(--red-bg);
-    border: 1px solid var(--red-alert);
-    border-radius: 10px;
-    padding: 12px 14px;
-    font-size: 13px;
-    color: var(--red-alert);
-    display: none;
-    animation: slideDown .3s ease both;
-  }
-
-  .login-error.show {
-    display: block;
-  }
-
+  /* ── INFO ── */
   .login-info {
-    background: var(--wine-mist);
-    border-left: 3px solid var(--wine);
+    background: var(--gold-pale);
+    border-left: 3px solid var(--gold);
     border-radius: 8px;
     padding: 12px 14px;
     font-size: 12px;
-    color: var(--wine-deep);
+    color: var(--navy);
     margin-bottom: 20px;
-    line-height: 1.6;
+    line-height: 1.65;
   }
 
   .login-info strong {
     display: block;
-    margin-bottom: 4px;
+    margin-bottom: 3px;
+    color: var(--navy);
   }
 
+  /* ── ERRO ── */
+  .login-error {
+    background: var(--red-bg);
+    border: 1px solid var(--red);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 13px;
+    color: var(--red);
+    display: none;
+    animation: slideDown .3s ease both;
+  }
+
+  .login-error.show { display: block; }
+
+  /* ── LOADING ── */
   .login-loading {
     display: none;
     text-align: center;
-    color: var(--text-3);
+    color: rgba(255,255,255,.8);
     font-size: 13px;
   }
 
@@ -185,100 +260,68 @@
     display: inline-block;
     width: 14px;
     height: 14px;
-    border: 2px solid var(--border);
-    border-top-color: var(--wine);
+    border: 2px solid rgba(255,255,255,.3);
+    border-top-color: var(--gold-light);
     border-radius: 50%;
     animation: spin .6s linear infinite;
     margin-right: 8px;
+    vertical-align: middle;
   }
 
+  /* ── RODAPÉ DO CARD ── */
+  .login-footer {
+    text-align: center;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    color: var(--text-3);
+    letter-spacing: .3px;
+  }
+
+  .login-footer span { color: var(--gold); font-weight: 600; }
+
+  /* ── ANIMAÇÕES ── */
   @keyframes slideUp {
-    from {
-      opacity: 0;
-      transform: translateY(30px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
   }
-
   @keyframes slideDown {
-    from {
-      opacity: 0;
-      transform: translateY(-10px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(-10px); }
+    to   { opacity: 1; transform: translateY(0); }
   }
-
-  @keyframes float {
-    0%, 100% {
-      transform: translateY(0px);
-    }
-    50% {
-      transform: translateY(-10px);
-    }
-  }
-
-  @keyframes spin {
-    to {
-      transform: rotate(360deg);
-    }
-  }
+  @keyframes spin { to { transform: rotate(360deg); } }
 
   @media (max-width: 480px) {
-    .login-card {
-      margin: 16px;
-      padding: 32px 24px;
-    }
-
-    .login-title {
-      font-size: 28px;
-    }
-
-    .login-info {
-      font-size: 11px;
-    }
+    .login-card { padding: 32px 24px; }
+    .login-title { font-size: 24px; }
+    .login-title-gold { font-size: 26px; }
   }
 </style>
 </head>
 <body>
 
 <div class="login-container">
-  <div class="login-bg-gradient"></div>
-
   <div class="login-card">
-    <div class="login-header">
-      <div class="login-logo">
-        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M30 18 L30 55 L45 55 L45 33 L55 33 L55 18 Z" fill="#8B1A1A"/>
-          <path d="M30 55 L30 78 L72 78 L72 55 L55 55 L55 67 L45 67 L45 55 Z" fill="rgba(139,26,26,.7)"/>
-          <path d="M55 18 L55 55 L72 55 L72 33 Z" fill="rgba(139,26,26,.85)"/>
-          <circle cx="64" cy="26" r="4" fill="rgba(139,26,26,.6)"/>
-        </svg>
-      </div>
-      <h1 class="login-title">Habitus</h1>
-      <p class="login-subtitle">Inteligência Financeira na Prática</p>
-    </div>
 
-    <div class="login-info">
-      <strong>🔐 Acesso Demo</strong>
-      Usuário: <code>admin</code><br>
-      Senha: <code>123</code>
+    <div class="login-header">
+      <h1 class="login-title">
+        Dashboard Financeiro
+        <span class="login-title-gold">de Eduardo</span>
+      </h1>
+      <div class="login-divider"></div>
+      <p class="login-subtitle">Lembre-se: As suas finanças são reflexo da sua autoimagem e mentalidade</p>
     </div>
 
     <form class="login-form" onsubmit="handleLogin(event)">
       <div class="login-field">
-        <label class="login-label" for="username">Usuário</label>
+        <label class="login-label" for="username" id="loginLabel">E-mail</label>
         <input
           class="login-input"
           id="username"
-          type="text"
-          placeholder="Digite seu usuário"
-          autocomplete="username"
+          type="email"
+          placeholder="seu@email.com"
+          autocomplete="email"
           required
         />
       </div>
@@ -289,7 +332,7 @@
           class="login-input"
           id="password"
           type="password"
-          placeholder="Digite sua senha"
+          placeholder="••••••••"
           autocomplete="current-password"
           required
         />
@@ -300,17 +343,23 @@
       <button class="login-button" id="loginButton" type="submit">
         <span id="loginButtonText">Entrar</span>
         <div class="login-loading" id="loginLoading">
-          <div class="spinner"></div>Autenticando...
+          <div class="spinner"></div>Autenticando…
         </div>
       </button>
     </form>
+
+    <div class="login-footer">
+      Protegido por <span>Supabase Auth</span> · uso pessoal
+    </div>
+
   </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script src="supabase-config.js"></script>
 <script src="auth.js"></script>
 <script>
-  // Check if already logged in
+  // Já logado → redireciona
   if (authManager.isLoggedIn()) {
     window.location.href = 'index.html';
   }
@@ -318,63 +367,40 @@
   async function handleLogin(event) {
     event.preventDefault();
 
-    const username = document.getElementById('username').value.trim();
-    const password = document.getElementById('password').value;
-    const loginButton = document.getElementById('loginButton');
-    const loginError = document.getElementById('loginError');
-    const loginButtonText = document.getElementById('loginButtonText');
-    const loginLoading = document.getElementById('loginLoading');
+    const username      = document.getElementById('username').value.trim();
+    const password      = document.getElementById('password').value;
+    const loginButton   = document.getElementById('loginButton');
+    const loginError    = document.getElementById('loginError');
+    const loginBtnText  = document.getElementById('loginButtonText');
+    const loginLoading  = document.getElementById('loginLoading');
 
-    // Reset error
     loginError.classList.remove('show');
     loginError.textContent = '';
-
-    // Disable button
-    loginButton.disabled = true;
-    loginButtonText.style.display = 'none';
-    loginLoading.style.display = 'block';
+    loginButton.disabled  = true;
+    loginBtnText.style.display  = 'none';
+    loginLoading.style.display  = 'block';
 
     try {
       const result = await authManager.login(username, password);
 
       if (result.success) {
-        console.log('✓ Login successful');
-        // Redirect to dashboard after short delay
-        setTimeout(() => {
-          window.location.href = 'index.html';
-        }, 500);
+        setTimeout(() => { window.location.href = 'index.html'; }, 400);
       } else {
-        // Show error
-        loginError.textContent = result.error || 'Erro ao fazer login';
+        loginError.textContent = result.error || 'E-mail ou senha incorretos';
         loginError.classList.add('show');
-        
-        // Re-enable button
-        loginButton.disabled = false;
-        loginButtonText.style.display = 'block';
-        loginLoading.style.display = 'none';
-
-        // Focus password field for retry
+        loginButton.disabled        = false;
+        loginBtnText.style.display  = 'block';
+        loginLoading.style.display  = 'none';
         document.getElementById('password').focus();
       }
     } catch (error) {
-      console.error('Login error:', error);
-      loginError.textContent = 'Erro ao fazer login. Tente novamente.';
+      loginError.textContent = 'Erro ao conectar. Tente novamente.';
       loginError.classList.add('show');
-      
-      // Re-enable button
-      loginButton.disabled = false;
-      loginButtonText.style.display = 'block';
-      loginLoading.style.display = 'none';
+      loginButton.disabled        = false;
+      loginBtnText.style.display  = 'block';
+      loginLoading.style.display  = 'none';
     }
   }
-
-  // Allow Enter key to submit form
-  document.getElementById('password').addEventListener('keypress', (e) => {
-    if (e.key === 'Enter') {
-      document.querySelector('.login-form').dispatchEvent(new Event('submit'));
-    }
-  });
 </script>
-
 </body>
 </html>

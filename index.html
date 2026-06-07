@@ -3,47 +3,19 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Habitus · Inteligência Financeira na Prática</title>
+<title>Dashboard Financeiro · Eduardo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
 <style>
-  .header-user-menu {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .header-user-name {
-    font-size: 12px;
-    color: rgba(255,255,255,.7);
-    max-width: 150px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .btn-logout {
-    background: rgba(255,255,255,.15);
-    border: 1px solid rgba(255,255,255,.2);
-    color: rgba(255,255,255,.85);
-    border-radius: 8px;
-    padding: 6px 12px;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all .2s;
-    letter-spacing: .5px;
-  }
-
-  .btn-logout:hover {
-    background: rgba(255,255,255,.25);
-    border-color: rgba(255,255,255,.4);
-    color: white;
-  }
-
-  .btn-logout:active {
-    transform: scale(.95);
-  }
+  .header-user-menu { display:flex; align-items:center; gap:12px; }
+  .header-user-name { font-size:12px; color:rgba(255,255,255,.7); max-width:150px; overflow:hidden; text-overflow:ellipsis; }
+  .btn-logout { background:rgba(255,255,255,.15); border:1px solid rgba(255,255,255,.2); color:rgba(255,255,255,.85); border-radius:8px; padding:6px 12px; font-size:12px; font-weight:600; cursor:pointer; transition:all .2s; letter-spacing:.5px; }
+  .btn-logout:hover { background:rgba(255,255,255,.25); border-color:rgba(255,255,255,.4); color:white; }
+  .btn-logout:active { transform:scale(.95); }
+  .sec-head-row { display:flex; align-items:center; gap:12px; margin-bottom:6px; }
 </style>
 </head>
 <body>
@@ -51,21 +23,19 @@
 <!-- ══════ HEADER ══════ -->
 <header>
   <div class="logo">
-    <svg width="38" height="38" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M30 18 L30 55 L45 55 L45 33 L55 33 L55 18 Z" fill="rgba(255,255,255,.9)"/>
-      <path d="M30 55 L30 78 L72 78 L72 55 L55 55 L55 67 L45 67 L45 55 Z" fill="rgba(255,255,255,.65)"/>
-      <path d="M55 18 L55 55 L72 55 L72 33 Z" fill="rgba(255,255,255,.8)"/>
-      <circle cx="64" cy="26" r="4" fill="rgba(255,255,255,.6)"/>
-    </svg>
     <div class="logo-text">
-      <span class="brand">Habitus</span>
-      <span class="tagline">Inteligência Financeira na Prática</span>
+      <span class="brand">Dashboard Financeiro</span>
+      <span class="tagline">Lembre-se: As suas finanças são reflexo da sua autoimagem e mentalidade</span>
     </div>
   </div>
   <div class="nav-tabs">
-    <button class="nav-tab active" onclick="switchPage('dashboard')">📊 <span class="tab-txt">Dashboard</span></button>
+    <button class="nav-tab active" onclick="switchPage('dashboard')">Dashboard</button>
+    <button class="nav-tab" onclick="switchPage('entradas'); entradas.onActivate()">Entradas</button>
+    <button class="nav-tab" onclick="switchPage('patrimonio'); patrimonio.onActivate()">Patrimônio</button>
+    <button class="nav-tab" onclick="switchPage('contas')">Custos</button>
+    <button class="nav-tab" onclick="switchPage('historico'); historico.onActivate()">Histórico</button>
   </div>
-  <div style="display: flex; align-items: center; gap: 16px;">
+  <div style="display:flex;align-items:center;gap:16px;">
     <div class="header-date" id="headerDate"></div>
     <div class="header-user-menu">
       <span class="header-user-name" id="headerUserName">—</span>
@@ -107,34 +77,38 @@
   <!-- 3 CATEGORIAS -->
   <div class="section" style="animation:fadeUp .5s .1s ease both">
     <div class="sec-head"><div class="sec-num">3</div><div class="sec-title">Categorias de Gastos</div></div>
-    <div class="sec-desc">Clique em qualquer categoria para lançar seus gastos.</div>
+    <div class="sec-desc">Clique em uma categoria para adicionar um lançamento diretamente a ela.</div>
     <div class="cat-grid" id="cg"></div>
   </div>
 
-  <!-- 4 LANÇAMENTOS -->
-  <div class="exp-panel" id="ep">
-    <div class="section">
-      <div class="sec-head"><div class="sec-num">4</div><div class="sec-title">Lançar Gastos</div></div>
-      <div class="sec-desc">Preencha cada linha com descrição, valor e detalhes.</div>
-      <div class="card exp-card" id="ec">
-        <div class="exp-hdr"><div class="exp-title" id="et">—</div><button class="btn-icon" onclick="cE()">✕</button></div>
-        <div class="exp-info" id="ei"></div>
-        <div style="overflow-x:auto">
-          <table class="exp-tbl">
-            <thead><tr><th>Descrição</th><th>Valor (R$)</th><th>Tipo</th><th>Data</th><th>Parcelado?</th><th>Parcelas</th><th></th></tr></thead>
-            <tbody id="eb"></tbody>
-          </table>
-        </div>
-        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
-          <button class="btn-add-row" onclick="aR()">＋ Adicionar Lançamento</button>
-          <div class="exp-total-row"><span class="exp-total-lbl">Total:</span><span class="exp-total-val" id="ev">R$ 0</span></div>
-        </div>
+  <!-- 4 LANÇAMENTOS DO MÊS -->
+  <div class="section" style="animation:fadeUp .5s .13s ease both">
+    <div class="sec-head-row">
+      <div class="sec-num">4</div>
+      <div class="sec-title" style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:500;color:var(--wine-deep)">Lançamentos do Mês</div>
+      <button class="btn btn-wine btn-sm" style="margin-left:auto" onclick="openLancamentoModal('','')">＋ Novo Lançamento</button>
+    </div>
+    <div class="sec-desc" style="margin-left:44px;margin-bottom:14px">Todos os gastos do mês em uma visão unificada. Filtre por categoria ou status.</div>
+
+    <!-- Filter chips -->
+    <div class="filter-row" id="lancFilters"></div>
+
+    <!-- Table card -->
+    <div class="card">
+      <div class="card-head-row">
+        <div class="chart-title" style="margin-bottom:0">Lançamentos</div>
+        <select class="sel-sm" id="lancStatusFilter" onchange="setFilterStatus(this.value)">
+          <option value="">Todos os status</option>
+          <option value="pago">Pago</option>
+          <option value="pendente">Pendente</option>
+        </select>
       </div>
+      <div id="lancTable" style="margin-top:16px"></div>
     </div>
   </div>
 
   <!-- 5 RESUMO VISUAL -->
-  <div class="section" style="animation:fadeUp .5s .15s ease both">
+  <div class="section" style="animation:fadeUp .5s .18s ease both">
     <div class="sec-head"><div class="sec-num">5</div><div class="sec-title">Resumo Visual</div></div>
     <div class="sec-desc">Distribuição do seu orçamento. A marca escura indica a meta ideal.</div>
     <div class="vis-grid">
@@ -152,40 +126,110 @@
     <div class="card" style="margin-top:14px"><div class="chart-title">Comparativo: Real vs. Meta Ideal</div><div id="bc" style="padding:8px 0 0"></div></div>
   </div>
 
-  <!-- 6 HISTÓRICO -->
-  <div class="section" style="animation:fadeUp .5s .2s ease both">
-    <div class="sec-head"><div class="sec-num">6</div><div class="sec-title">Histórico Mês a Mês</div></div>
-    <div class="sec-desc">Acompanhe a evolução dos seus gastos ao longo do ano.</div>
+</div><!-- /page-dashboard -->
+
+<!-- Modal de Lançamento (global, fora do page) -->
+<div class="modal-overlay" id="lancModalOverlay" onclick="if(event.target===this)closeLancamentoModal()">
+  <div class="modal" id="lancModalContent"></div>
+</div>
+
+<!-- ══════ PAGE: ENTRADAS ══════ -->
+<div class="page" id="page-entradas">
+  <div class="page-header" style="animation:fadeUp .5s ease both">
+    <div class="page-header-text">
+      <h1 class="page-h1">Administração de Entradas</h1>
+      <p class="page-sub">Planejamento anual de como distribuir a renda entre as categorias</p>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <div id="entradasYearTabs" style="display:flex;gap:6px"></div>
+    </div>
+  </div>
+  <div id="entradasTableWrap" style="animation:fadeUp .5s .05s ease both"></div>
+</div><!-- /page-entradas -->
+
+<!-- ══════ PAGE: PATRIMÔNIO ══════ -->
+<div class="page" id="page-patrimonio">
+  <div class="page-header" style="animation:fadeUp .5s ease both">
+    <div class="page-header-text">
+      <h1 class="page-h1">Patrimônio Líquido</h1>
+      <p class="page-sub">Acompanhe a evolução do seu patrimônio: investimentos, reservas e bens</p>
+    </div>
+    <button class="btn btn-wine" onclick="patrimonio.saveSnapshot()">Salvar Snapshot</button>
+  </div>
+  <div class="pl-total-card card" id="plTotalCard" style="animation:fadeUp .5s .05s ease both">
+    <div class="pl-total-label">Patrimônio Líquido Total</div>
+    <div class="pl-total-value" id="plTotalValue">R$ 0</div>
+    <div class="pl-total-sub" id="plTotalSub">Nenhum dado registrado</div>
+  </div>
+  <div class="section" style="animation:fadeUp .5s .08s ease both">
+    <div class="month-bar" id="patMonthBar"></div>
+  </div>
+  <div class="patrimonio-grid" id="patrimonioGrid" style="animation:fadeUp .5s .1s ease both"></div>
+  <div class="card" style="margin-top:20px;animation:fadeUp .5s .15s ease both">
+    <div class="chart-title">Evolução Mensal do Patrimônio</div>
+    <div class="chart-container" style="height:260px">
+      <canvas id="patLineChart"></canvas>
+    </div>
+  </div>
+</div><!-- /page-patrimonio -->
+
+<!-- ══════ PAGE: CUSTOS ══════ -->
+<div class="page" id="page-contas">
+  <div class="page-header" style="animation:fadeUp .5s ease both">
+    <div class="page-header-text">
+      <h1 class="page-h1">Previsão de Custos</h1>
+      <p class="page-sub">Planejamento anual dos seus gastos por categoria e mês</p>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <div id="custosYearTabs" style="display:flex;gap:6px"></div>
+      <button class="btn btn-wine btn-sm" onclick="custos.addSection()">+ Nova Seção</button>
+    </div>
+  </div>
+  <div id="custosTableWrap" style="animation:fadeUp .5s .05s ease both"></div>
+</div><!-- /page-contas -->
+
+<!-- ══════ PAGE: HISTÓRICO ══════ -->
+<div class="page" id="page-historico">
+  <div class="page-header" style="animation:fadeUp .5s ease both">
+    <div class="page-header-text">
+      <h1 class="page-h1">Histórico Anual</h1>
+      <p class="page-sub">Visão completa do ano com gráficos comparativos e KPIs de desempenho</p>
+    </div>
+    <div id="histYearTabs" style="display:flex;gap:6px"></div>
+  </div>
+  <div class="kpi-grid" id="histKpis" style="animation:fadeUp .5s .05s ease both"></div>
+  <div class="card" style="margin-top:16px;animation:fadeUp .5s .1s ease both">
+    <div class="chart-title">Gastos por Categoria — Mês a Mês</div>
+    <div class="chart-container" style="height:280px">
+      <canvas id="histBarChart"></canvas>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px;animation:fadeUp .5s .12s ease both">
+    <div class="chart-title">Renda · Gasto · Saldo Livre</div>
+    <div class="chart-container" style="height:220px">
+      <canvas id="histLineChart"></canvas>
+    </div>
+  </div>
+  <div class="section" style="animation:fadeUp .5s .15s ease both">
     <div class="card" id="histCard">
       <div class="chart-title">Visão Anual — <span id="histYear"></span></div>
       <div style="overflow-x:auto" id="histWrap"></div>
     </div>
   </div>
-
-  <!-- 7 GUIA -->
-  <div class="section" style="animation:fadeUp .5s .25s ease both">
-    <div class="sec-head"><div class="sec-num">7</div><div class="sec-title">Entenda Cada Categoria</div></div>
-    <div class="sec-desc">Faixas recomendadas e o significado de cada categoria do orçamento.</div>
-    <div class="g-card card"><div class="g-head"><span class="g-step">1</span>Receita Líquida</div><div class="g-text">É o valor que você recebe no mês já descontados impostos e deduções. Todo o seu orçamento é calculado como porcentagem desse valor.</div></div>
-    <div class="g-card card"><div class="g-head"><span class="g-step">2</span>Gastos Fixos — 30% a 50%</div><div class="g-text">Despesas que se repetem todo mês com valor previsível: aluguel, prestações, mensalidades, planos de saúde e seguros. Ideal: não ultrapassar 35%.</div></div>
-    <div class="g-card card"><div class="g-head"><span class="g-step">3</span>Gastos Variáveis — 15% a 25%</div><div class="g-text">Despesas que mudam de valor a cada mês: supermercado, alimentação fora de casa, lazer, transporte e compras no cartão. Ideal: 20%.</div></div>
-    <div class="g-card card"><div class="g-head"><span class="g-step">4</span>Conforto — até 10%</div><div class="g-text">Gastos que você pode ou não fazer: Uber, iFood, streamings, compras em marketplaces. Os primeiros candidatos a corte quando o orçamento apertar. Ideal: 5%.</div></div>
-    <div class="g-card card"><div class="g-head"><span class="g-step">5</span>Metas — 10% a 15%</div><div class="g-text">Dinheiro guardado em caixinhas com liquidez diária para conquistas: viagem, trocar de carro, comprar uma casa. Ideal: 15%.</div></div>
-    <div class="g-card card"><div class="g-head"><span class="g-step">6</span>Conhecimento — até 10%</div><div class="g-text">Investimento em você mesmo: cursos, imersões, mentorias e livros. Cada real aplicado em conhecimento multiplica seu retorno no longo prazo. Ideal: 5%.</div></div>
-    <div class="g-card card"><div class="g-head"><span class="g-step">7</span>Investimento — 15% a 25%</div><div class="g-text">A caixinha da liberdade financeira. Reserva de emergência, reserva de oportunidade e carteira de investimentos. Dinheiro que trabalha por você. Ideal: 20%.</div></div>
-    <div class="g-card card"><div class="g-head"><span class="g-step">✓</span>O Consolidado</div><div class="g-text">O painel reúne automaticamente os totais de cada categoria e mostra o percentual comprometido em relação à receita, a faixa recomendada e a meta ideal. A soma das metas fecha em 100% — cada real tem um destino definido.</div></div>
-  </div>
-
-</div><!-- /page-dashboard -->
+</div><!-- /page-historico -->
 
 <footer>
-  <div class="footer-brand">HABITUS</div>
-  <div class="footer-sub">Inteligência Financeira na Prática &nbsp;·&nbsp; Os resultados são estimativas e não constituem consultoria financeira.</div>
+  <div class="footer-brand">DASHBOARD FINANCEIRO DE EDUARDO</div>
+  <div class="footer-sub">Lembre-se: As suas finanças são reflexo da sua autoimagem e mentalidade &nbsp;·&nbsp; Uso pessoal</div>
 </footer>
 
 <script src="supabase-config.js"></script>
 <script src="auth.js"></script>
 <script src="data-manager.js"></script>
 <script src="script.js"></script>
+<script src="patrimonio.js"></script>
+<script src="contas.js"></script>
+<script src="historico.js"></script>
+<script src="entradas.js"></script>
 </body>
 </html>

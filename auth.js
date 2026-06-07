@@ -2,19 +2,19 @@
 //  AUTHENTICATION MODULE
 // ════════════════════════════════════════════════════════
 
-// Default credentials (for local development)
+// Default credentials (local fallback)
 const DEFAULT_CREDENTIALS = {
-  username: 'admin',
-  password: '123'
+  username: 'Eduardomilhonario',
+  password: 'edumilhão2026'
 };
 
-// Local users database (will be replaced by Supabase)
+// Local users database (fallback sem Supabase)
 const LOCAL_USERS = {
-  'admin': {
+  'Eduardomilhonario': {
     id: '1',
-    username: 'admin',
-    password: '123', // In production, use hashed passwords
-    email: 'admin@habitus.local',
+    username: 'Eduardomilhonario',
+    password: 'edumilhão2026',
+    email: 'eduardomilhonario@habitus.local',
     created_at: new Date().toISOString()
   }
 };

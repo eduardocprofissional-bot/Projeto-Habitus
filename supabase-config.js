@@ -2,79 +2,51 @@
 //  SUPABASE CONFIGURATION
 // ════════════════════════════════════════════════════════
 
-// Variables from .env
 const SUPABASE_CONFIG = {
-  url: 'https://your-project.supabase.co',
-  anonKey: 'your-anon-key-here',
-  appName: 'Habitus',
-  environment: 'development'
+  url: 'https://xohaswtvoituavuxhfvi.supabase.co',
+  anonKey: 'sb_publishable_4me_sjKihX1Yv4jRZK8A3A_h6_5XZbG',
+  appName: 'Dashboard Financeiro',
+  environment: 'production'
 };
 
-// Initialize Supabase Client (when .env is properly configured)
-let supabase = null;
+// Variável interna renomeada para evitar conflito com o global window.supabase do CDN
+let _supabaseClient = null;
 
 function initializeSupabase() {
-  // Check if Supabase library is available
-  if (typeof window.supabase === 'undefined') {
-    console.warn('Supabase library not loaded. Using local authentication.');
+  if (typeof supabase === 'undefined') {
+    console.warn('Supabase CDN não carregado.');
     return false;
   }
-
   try {
-    supabase = window.supabase.createClient(
+    _supabaseClient = supabase.createClient(
       SUPABASE_CONFIG.url,
       SUPABASE_CONFIG.anonKey
     );
-    console.log('✓ Supabase initialized successfully');
+    console.log('✓ Supabase inicializado');
     return true;
   } catch (error) {
-    console.error('✗ Error initializing Supabase:', error);
+    console.error('✗ Erro ao inicializar Supabase:', error);
     return false;
   }
 }
 
-// Database Tables Schema (for reference)
-const DB_SCHEMA = {
-  users: {
-    id: 'uuid primary key',
-    email: 'text unique',
-    username: 'text',
-    password_hash: 'text (use auth.users)',
-    created_at: 'timestamp',
-    updated_at: 'timestamp'
-  },
-  monthly_data: {
-    id: 'uuid primary key',
-    user_id: 'uuid foreign key',
-    year: 'integer',
-    month: 'integer',
-    income: 'decimal',
-    data: 'jsonb',
-    created_at: 'timestamp',
-    updated_at: 'timestamp'
-  }
-};
-
-// Utility to get environment variables
-function getEnvVar(key, defaultValue = null) {
-  // In a real app, this would come from .env
-  if (SUPABASE_CONFIG[key]) {
-    return SUPABASE_CONFIG[key];
-  }
-  return defaultValue;
-}
-
-// Check if Supabase is configured
 function isSupabaseConfigured() {
   return SUPABASE_CONFIG.url !== 'https://your-project.supabase.co' &&
          SUPABASE_CONFIG.anonKey !== 'your-anon-key-here';
 }
 
-// Export for use in other files
+function getEnvVar(key, defaultValue = null) {
+  return SUPABASE_CONFIG[key] || defaultValue;
+}
+
+// Lazy init: inicializa o cliente na primeira chamada
 window.supabaseConfig = {
   SUPABASE_CONFIG,
   initializeSupabase,
   getEnvVar,
   isSupabaseConfigured,
-  supabase: () => supabase
+  supabase: () => {
+    if (!_supabaseClient && isSupabaseConfigured()) initializeSupabase();
+    return _supabaseClient;
+  }
 };
